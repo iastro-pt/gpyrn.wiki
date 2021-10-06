@@ -25,7 +25,6 @@ If you plot it
 
     plt.figure()
     plt.errorbar(time, y1, y1err, fmt='ob', markersize=7, label='y1')
-    plt.errorbar(time, y2, y2err, fmt='or', markersize=7, label='y2')
     plt.xlabel('Time (days)')
     plt.ylabel('Measurements')
     plt.grid(which='major', alpha=0.5)
