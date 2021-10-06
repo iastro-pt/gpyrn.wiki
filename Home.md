@@ -1,6 +1,6 @@
-# gpyrn
+<img align="left" width="250" height="250" src="https://i.imgur.com/8jqfpoz.png"> 
 
-<br/>
+<br/> <br/>
 
 Welcome to the gpyrn wikipage!
 
@@ -12,4 +12,9 @@ The `gpyrn` is a python package made to use the power of a [Gaussian process reg
 
 On the following pages you can find a small tutorial on how to use it.
 
+
+***
+
 <br/>
+
+More info soon...
