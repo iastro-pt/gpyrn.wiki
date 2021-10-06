@@ -38,7 +38,7 @@ It should look like this
 
 <br/>
 
-Now let us create a Gaussian process regression network (gprn). A gprn does not work like a normal Gaussian process (gp). On a gprn the posterior is not analytically solvable and needs to be approximated. To achieve this we use what is known as mean-field variational inference to approximate the posterior. This better explained in the paper, to keep it simple you create the gprn with
+Now let us create a Gaussian process regression network (gprn). A gprn does not work like a normal Gaussian process (gp). On a gprn the posterior is not analytically solvable and needs to be approximated. To achieve this we use what is known as mean-field variational inference to approximate the posterior. It is explained better on the paper, to keep it simple you create the gprn with
 
     gprn = meanfield.inference(1, time, y1, y1err)
 
