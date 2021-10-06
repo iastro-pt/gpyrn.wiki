@@ -117,3 +117,8 @@ The end result should be something like
 It is a very nice fit may I add. I think that with this simple example you now know the basics to use `gpyrn`. 
 
 I will keep adding more example in the future, but for now that is all.
+
+
+<br/>
+
+***
