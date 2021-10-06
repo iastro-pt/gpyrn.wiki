@@ -2,7 +2,7 @@ If you have practice with python programming you will find this very easy. You c
 
 <br/>
 
-`import gpyrn as gpy`
+    import gpyrn as gpy
 
 <br/>
 
@@ -10,7 +10,7 @@ For a more  practical use you can also import names from the module directly
 
 <br/>
 
-`from gpyrn import covfunc, meanfunc`
+    from gpyrn import covfunc, meanfunc
 
 <br/>
 
