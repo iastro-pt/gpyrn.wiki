@@ -20,6 +20,7 @@ You can check how to install this package [here](https://github.com/jdavidrcamac
 
 Some examples are also available and are shown [here](https://github.com/jdavidrcamacho/gpyrn/wiki/3.-Example-with-one-dataset) and [here](https://github.com/jdavidrcamacho/gpyrn/wiki/4.--Example-with-two-datasets). 
 
+<br/>
+
 ***
 
-<br/>
