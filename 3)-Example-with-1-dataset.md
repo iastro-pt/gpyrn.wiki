@@ -33,7 +33,7 @@ If you plot it
 It should look like this 
 
 <p align="left">
-<img width="700" height="400" src="https://i.imgur.com/tMklKVu.png"> 
+<img width="700" height="400" src="https://i.imgur.com/M7pECtw.png"> 
 </p>
 
 <br/>
@@ -64,7 +64,7 @@ Know that we have all our things defined how can I know these nodes and weights 
 
 For me it gave me the value of
 
-    ELBO = -143.29742934119957
+    ELBO = -139.88937647084526
 
 <br/>
 
@@ -81,7 +81,7 @@ That is nice but now what? Is it any good? Can we do better? To answer this let 
 
 The result was
 
-    ELBO = -77.34070101508797
+    ELBO = -75.57901066842231
 
 <br/>
 
@@ -91,7 +91,7 @@ Simply put, the higher the elbo the better. And with this new configuration we c
 
 Now to end this first example let see who this second model fits to our data. We need to predict it using
 
-    tstar = np.linspace(time.min()-10, time.max()+10, 5000)
+    tstar = np.linspace(time.min(), time.max(), 1000)
     mean, _, _ = gprn.Prediction(nodes, weight, means, jitter, tstar, m, v)
         
     plt.figure()
@@ -108,7 +108,7 @@ Now to end this first example let see who this second model fits to our data. We
 The end result should be something like
 
 <p align="left">
-<img width="700" height="400" src="https://i.imgur.com/9hTAc1I.png"> 
+<img width="700" height="400" src="https://i.imgur.com/KZeR2tl.png"> 
 </p>
 
 <br/>
