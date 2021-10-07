@@ -29,7 +29,7 @@ Is just two simple sine waves out of phase, the plot should be something like
 
 <br/>
 
-Having them we now create our gprn. Now things get a bit trickier. We now have two datasets, generalizing for n datasets, the order you add them to the gprn is `time, y1, y1err, y2, y2err, ..., yn, ynerr`. In our case we do
+Having them, we now create our gprn. Now things get a bit trickier. We now have two datasets, generalizing for n datasets, the order you add them to the gprn is `time, y1, y1err, y2, y2err, ..., yn, ynerr`. In our case we do
 
     gprn = meanfield.inference(1, time, y1, y1err, y2, y2err)
 
