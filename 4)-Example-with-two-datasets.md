@@ -67,7 +67,7 @@ You should get something like
 
 You can, of course, also calculate its predictive mean
 
-    tstar = np.linspace(time.min(), time.max(), 5000)
+    tstar = np.linspace(time.min(), time.max(), 1000)
     a, _, _ = gprn.Prediction(nodes, weight, means, jitter, tstar, m, v, variance=True)
 
 <br/>
