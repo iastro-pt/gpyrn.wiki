@@ -12,9 +12,14 @@ The `gpyrn` is a python package made to use the power of a [Gaussian process reg
 
 On the following pages you can find a small tutorial on how to use it.
 
-
 ***
 
 <br/>
 
-You can check how to install this package [here](https://github.com/jdavidrcamacho/gpyrn/wiki/1.--How-to-install). Some examples are also available and are shown [here](https://github.com/jdavidrcamacho/gpyrn/wiki/3.-Example-with-one-dataset) and [here](https://github.com/jdavidrcamacho/gpyrn/wiki/4.--Example-with-two-datasets). 
+You can check how to install this package [here](https://github.com/jdavidrcamacho/gpyrn/wiki/1.--How-to-install). 
+
+Some examples are also available and are shown [here](https://github.com/jdavidrcamacho/gpyrn/wiki/3.-Example-with-one-dataset) and [here](https://github.com/jdavidrcamacho/gpyrn/wiki/4.--Example-with-two-datasets). 
+
+***
+
+<br/>
