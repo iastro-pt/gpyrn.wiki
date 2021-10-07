@@ -67,9 +67,53 @@ You should get something like
 
 You can, of course, also calculate its predictive mean
 
-tstar = np.linspace(time.min(), time.max(), 5000)
-a, _, _ = gprn.Prediction(nodes, weight, means, jitter, tstar, m, v, variance=True)
+    tstar = np.linspace(time.min(), time.max(), 5000)
+    a, _, _ = gprn.Prediction(nodes, weight, means, jitter, tstar, m, v, variance=True)
 
 <br/>
 
-And then plot it like in the 
+And then you could plot it. However I want to see how are the node and weights influencing the predictive. For it you use the option `separate = True`
+
+    aa, bb, _ = gprn.Prediction(nodes, weight, means, jitter, tstar, m, v, separate=True)
+
+ <br/>
+
+It now returns the predictive mean I called 'aa', and the preductive node and weights I called 'bb'. Plotting all together
+
+    fig = plt.figure(constrained_layout=True, figsize=(7, 7))
+    axs = fig.subplot_mosaic([['predictive 1', 'weight 1'],
+                             ['predictive 1', 'node'],
+                             ['predictive 2', 'node'],
+                             ['predictive 2', 'weight 2'],],)
+
+    axs['predictive 1'].set(xlabel='', ylabel='y1')
+    axs['predictive 1'].errorbar(time, y1, y1err, fmt= '.k')
+    axs['predictive 1'].plot(tstar, a[0].T, '-r')
+    axs['predictive 1'].xaxis.set_minor_locator(AutoMinorLocator(5))
+    axs['predictive 1'].yaxis.set_minor_locator(AutoMinorLocator(5))
+    axs['predictive 1'].grid(which='major', alpha=0.5)
+    axs['predictive 1'].grid(which='minor', alpha=0.2)
+    axs['predictive 2'].set(xlabel='', ylabel='y2')
+    axs['predictive 2'].errorbar(time, y2, y2err, fmt= '.k')
+    axs['predictive 2'].plot(tstar, a[1].T, '-r')
+    axs['predictive 2'].xaxis.set_minor_locator(AutoMinorLocator(5))
+    axs['predictive 2'].yaxis.set_minor_locator(AutoMinorLocator(5))
+    axs['predictive 2'].grid(which='major', alpha=0.5)
+    axs['predictive 2'].grid(which='minor', alpha=0.2)
+
+    axs['weight 1'].set(xlabel='', ylabel='y1 weight')
+    axs['weight 1'].plot(tstar, bb[1,0].T, '-b')
+    axs['node'].set(xlabel='', ylabel='Node')
+    axs['node'].plot(tstar, bb[0,0].T, '-b')
+    axs['weight 2'].set(xlabel='', ylabel='y2 weight')
+    axs['weight 2'].plot(tstar, bb[1,1].T, '-b')
+
+ <br/>
+
+You should get something like this
+
+<p align="left">
+<img width="700" height="700" src="https://i.imgur.com/I0PeEDH.png"> 
+</p>
+
+It is now a perfect fit but considering I choose the node and weights parameters at random it is not that bad. 
