@@ -24,10 +24,10 @@ The [`corner`](https://corner.readthedocs.io/en/latest/) package will be use to 
 I will now define a lot of things without much of a explanation
 
     #Priors
-    n_eta1 = stats.uniform(0, 50)
+    n_eta1 = stats.loguniform(0.1, 50)
     n_eta2 = stats.uniform(0, 50)
-    n_eta3 = stats.uniform(10, 50)
-    w_eta1 = stats.uniform(0, 50)
+    n_eta3 = stats.uniform(20, 40)
+    w_eta1 = stats.loguniform(0.1, 50)
     w_eta2 = stats.uniform(0, 50)
     jitt = stats.uniform(0, 1)
 
