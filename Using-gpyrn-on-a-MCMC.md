@@ -113,7 +113,7 @@ And we will have a plot that looks like this
 
 <br/>
 
-Ideally we would have well behaved Gaussian-like distributions, but again, it is clear that this analysis has not converged. Still, I believe this example is enough to understand how to combine `gpyrn` with `emcee`.
+Ideally we would have well behaved Gaussian-like distributions, but again, it is clear that this analysis has not converged. Still, I believe this example is enough to understand how to combine `gpyrn` with `emcee`. Not only that, with this example, it should be easy to adapt `gpyrn` to use with other packages like [`dynesty`](https://dynesty.readthedocs.io/en/latest/index.html) or [`zeus`](https://zeus-mcmc.readthedocs.io/en/latest/).
 
 
 
