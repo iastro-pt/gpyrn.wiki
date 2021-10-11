@@ -9,5 +9,5 @@
 * [Example - 1 node and 1 dataset](https://github.com/jdavidrcamacho/gpyrn/wiki/Example-with-one-dataset)
 * [Example - 1 node and 2 datasets](https://github.com/jdavidrcamacho/gpyrn/wiki/Example-with-two-datasets)
 * [Example - 2 nodes and 2 datasets](https://github.com/jdavidrcamacho/gpyrn/wiki/Example-with-two-nodes-and-two-datasets)
-
+* [Example - Using gpyrn on a MCMC](https://github.com/jdavidrcamacho/gpyrn/wiki/Using-gpyrn-on-a-MCMC)
 ***
