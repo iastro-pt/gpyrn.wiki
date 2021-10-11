@@ -25,10 +25,10 @@ I will now define a lot of things without much of a explanation
 
     #Priors
     n_eta1 = stats.loguniform(0.1, 50)
-    n_eta2 = stats.uniform(0, 50)
-    n_eta3 = stats.uniform(20, 40)
+    n_eta3 = stats.uniform(20, 40-20)
+    n_eta4 = stats.loguniform(0.1, 5)
     w_eta1 = stats.loguniform(0.1, 50)
-    w_eta2 = stats.uniform(0, 50)
+    w_eta2 = stats.uniform(0, 100)
     jitt = stats.uniform(0, 1)
 
     def priors():
@@ -36,17 +36,17 @@ I will now define a lot of things without much of a explanation
                          w_eta1.rvs(), w_eta2.rvs(), jitt.rvs()])
 
     def logPosterior(thetas):
-        n1,n2,n3, w1,w2, j = thetas
+        n1,n3,n4, w1,w2, j = thetas
         logprior = n_eta1.logpdf(n1)
-        logprior += n_eta2.logpdf(n2)
         logprior += n_eta3.logpdf(n3)
+        logprior += n_eta4.logpdf(n4)
         logprior += w_eta1.logpdf(w1)
         logprior += w_eta2.logpdf(w2)
         logprior += jitt.logpdf(j)
         if np.isinf(logprior):
             return -np.inf
 
-        nodes = [covfunc.Periodic(n1, n2, n3)]
+        nodes = [covfunc.Periodic(n1, n3, n4)]
         weight = [covfunc.SquaredExponential(w1, w2)]
         means = [meanfunc.Constant(0)]
         jitter = [j]
@@ -66,6 +66,56 @@ I will now define a lot of things without much of a explanation
 I am basically defining everything necessary to run `gpyrn` on `emcee`. If you did everything correctly the emcee will run for 5000 iterations while printing it as 
 
      14%|█▍        | 721/5000 [03:13<16:46,  4.25it/s]
+
+
+<br/>
+
+Once it his done we can start plotting a chain-plot to see the evolution of the chains in each iteration.
+
+    fig, axes = plt.subplots(6, figsize=(7, 12), sharex=True)
+    samples = sampler.get_chain()
+    labels = ["$\eta_1$", "$\eta_3$", "$\eta_4$", "$\\theta_1$", "$\\theta_2$", "jitter"]
+    for i in range(ndim):
+        ax = axes[i]
+        ax.plot(samples[:, :, i], "k", alpha=0.3)
+        ax.set_xlim(0, len(samples))
+        ax.set_ylabel(labels[i])
+        ax.yaxis.set_label_coords(-0.1, 0.5)
+    axes[-1].set_xlabel("step number");
+
+<br/>
+
+The result being
+
+<p align="left">
+<img width="700" height="1200" src="https://i.imgur.com/z8Eskda.png"> 
+</p>
+
+<br/>
+
+These chains don't look very well behaved. It is clear things have not converged yet. However, for this example I will leave it as it is.
+
+The next plot we can create is a corner plot to plot the 2D posterior distribution of our parameters.
+
+    flat_samples = sampler.get_chain(discard=500, thin=10, flat=True)
+    fig = corner.corner(flat_samples,labels=labels, color="k", bins = 50,
+                        quantiles=[0.16, 0.5, 0.84], smooth=True, smooth1d=True, 
+                        show_titles=True, plot_density=True, plot_contours=True,
+                        fill_contours=True, plot_datapoints=False)
+
+<br/>
+
+And we will have a plot that looks like this
+
+<p align="left">
+<img width="1000" height="1000" src="https://i.imgur.com/kmSrNEH.png"> 
+</p>
+
+<br/>
+
+Ideally we would have well behaved Gaussian-like distributions, but again, it is clear that this analysis has not converged. Still I believe this example is enough to understand how to combine `gpyrn` with `emcee`.
+
+
 
 <br/>
 
