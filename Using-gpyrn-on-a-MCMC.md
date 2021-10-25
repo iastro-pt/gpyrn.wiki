@@ -59,45 +59,23 @@ I will now define a lot of things without much of a explanation
     pool = Pool(8)
     sampler = emcee.EnsembleSampler(nwalkers, ndim, logPosterior, pool=pool)                             
     p0=[priors() for i in range(nwalkers)]
-    sampler.run_mcmc(p0, 5000, progress=True)
+    sampler.run_mcmc(p0, 100000, progress=True)
 
 <br/>
 
-I am basically defining everything necessary to run `gpyrn` on `emcee`. If you did everything correctly the emcee will run for 5000 iterations while printing it as 
+I am basically defining everything necessary to run `gpyrn` on `emcee`. If you did everything correctly the emcee will run for 100000 iterations while printing it as 
 
-     14%|█▍        | 721/5000 [03:13<16:46,  4.25it/s]
+     14%|█▍        | 721/100000 [03:13<56:46,  4.25it/s]
 
-
-<br/>
-
-Once it his done we can start plotting a chain-plot to see the evolution of the chains in each iteration.
-
-    fig, axes = plt.subplots(6, figsize=(7, 12), sharex=True)
-    samples = sampler.get_chain()
-    labels = ["$\eta_1$", "$\eta_3$", "$\eta_4$", "$\\theta_1$", "$\\theta_2$", "jitter"]
-    for i in range(ndim):
-        ax = axes[i]
-        ax.plot(samples[:, :, i], "k", alpha=0.3)
-        ax.set_xlim(0, len(samples))
-        ax.set_ylabel(labels[i])
-        ax.yaxis.set_label_coords(-0.1, 0.5)
-    axes[-1].set_xlabel("step number");
 
 <br/>
 
-The result being
+Once it his done we can start plotting a chain-plot or a corner-plot to see how things went.
+To plot the 2D posterior distribution of our parameters you can simply do
 
-<p align="left">
-<img width="700" height="1200" src="https://i.imgur.com/z8Eskda.png"> 
-</p>
-
-<br/>
-
-These chains don't look very well behaved. It is clear things have not converged yet. However, for this example I will leave it as it is.
-
-The next plot we can create is a corner plot to plot the 2D posterior distribution of our parameters.
-
-    flat_samples = sampler.get_chain(discard=500, thin=10, flat=True)
+    labels = ["$\eta_1$", "$\eta_3$", "$\eta_4$",
+              "$\\theta_1$", "$\\theta_2$", "jitter"]
+    flat_samples = sampler.get_chain(discard=5000, thin=100, flat=True)
     fig = corner.corner(flat_samples,labels=labels, color="k", bins = 50,
                         quantiles=[0.16, 0.5, 0.84], smooth=True, smooth1d=True, 
                         show_titles=True, plot_density=True, plot_contours=True,
@@ -105,15 +83,17 @@ The next plot we can create is a corner plot to plot the 2D posterior distributi
 
 <br/>
 
-And we will have a plot that looks like this
+I used 5000 iterations as burn-in but there are methods to determine the recommended value. In the end we will have a plot that looks like this
 
 <p align="left">
-<img width="1000" height="1000" src="https://i.imgur.com/kmSrNEH.png"> 
+<img width="1000" height="1000" src="https://i.imgur.com/lwcWV4N.png"> 
 </p>
 
 <br/>
 
-Ideally we would have well behaved Gaussian-like distributions, but again, it is clear that this analysis has not converged. Still, I believe this example is enough to understand how to combine `gpyrn` with `emcee`. Not only that, with this example, it should be easy to adapt `gpyrn` to use with other packages like [`dynesty`](https://dynesty.readthedocs.io/en/latest/index.html) or [`zeus`](https://zeus-mcmc.readthedocs.io/en/latest/).
+Ideally we would have well behaved Gaussian-like distributions, but multi-modal distributions often occur. I will not spend much time interpreting the corner plot, however is clearly noticeable the 31 days period was found. 
+
+I believe this example is enough to understand how to combine `gpyrn` with `emcee`. Not only that, with this example, it should be easy to adapt `gpyrn` to use with other packages like [`dynesty`](https://dynesty.readthedocs.io/en/latest/index.html) or [`zeus`](https://zeus-mcmc.readthedocs.io/en/latest/).
 
 
 
