@@ -83,7 +83,7 @@ Of course we also need to define two mean functions and two jitter terms. One fo
 Now let us plot every thing and see what we got. First we calculate the predictive mean, separating each gprn term (`separate=True`) to see all the gprn components in one big plot.
 
     tstar = np.linspace(time.min(), time.max(), 1000)
-    a, _, _, b = gprn.newPrediction(nodes, weight, means, jitter, tstar, m, v,separate=True)
+    a, _, _, b = gprn.Prediction(nodes, weight, means, jitter, tstar, m, v,separate=True)
 
 <br/>
 
